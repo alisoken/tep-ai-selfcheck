@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Course Readiness Self-Check — TEP, University of Oregon</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#F5F5F0;color:#1a1a1a;min-height:100vh;padding:2rem 1rem 4rem}
+.wrap{max-width:640px;margin:0 auto}
+.header{margin-bottom:2rem}
+.header-logo{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#007030;margin-bottom:6px}
+.header-title{font-size:22px;font-weight:600;color:#1B2A4A;margin-bottom:4px}
+.header-sub{font-size:14px;color:#666;line-height:1.5}
+.progress-wrap{margin-bottom:2rem}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:6px}
+.progress-bar{height:4px;background:#E0E0DC;border-radius:2px}
+.progress-fill{height:100%;background:#007030;border-radius:2px;transition:width .4s ease}
+.card{background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;border:1px solid #E8E8E4}
+.q-step{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#888;margin-bottom:8px}
+.q-text{font-size:17px;font-weight:500;color:#1B2A4A;line-height:1.5;margin-bottom:6px}
+.q-hint{font-size:13px;color:#888;line-height:1.5;margin-bottom:16px;font-style:italic}
+.options{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1.5px solid #E8E8E4;border-radius:8px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s;text-align:left;width:100%}
+.opt:hover{border-color:#007030;background:#F5FAF0}
+.opt.selected{border-color:#007030;background:#EAF3DE}
+.opt-radio{width:18px;height:18px;border-radius:50%;border:2px solid #CCC;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:border-color .15s}
+.opt.selected .opt-radio{border-color:#007030;background:#007030}
+.opt.selected .opt-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff;display:block}
+.opt-check{width:18px;height:18px;border-radius:4px;border:2px solid #CCC;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:border-color .15s}
+.opt.selected .opt-check{border-color:#007030;background:#007030}
+.opt.selected .opt-check::after{content:'✓';color:#fff;font-size:11px;font-weight:700;line-height:1}
+.opt-body{flex:1}
+.opt-title{font-size:14px;font-weight:500;color:#1a1a1a;line-height:1.4}
+.opt-sub{font-size:12px;color:#888;margin-top:3px;line-height:1.4}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.btn-back{font-size:14px;color:#888;background:none;border:none;cursor:pointer;padding:8px 0}
+.btn-back:hover{color:#1a1a1a}
+.btn-next{font-size:14px;font-weight:600;padding:10px 24px;background:#007030;color:#fff;border:none;border-radius:8px;cursor:pointer;transition:opacity .15s}
+.btn-next:disabled{opacity:.35;cursor:not-allowed}
+.btn-next:not(:disabled):hover{background:#005a26}
+/* RESULTS */
+.zone-card{border-radius:12px;padding:20px 22px;margin-bottom:20px}
+.zone-clear{background:#EAF3DE;border:2px solid #639922}
+.zone-gaps{background:#FAEEDA;border:2px solid #BA7517}
+.zone-clarify{background:#FAECE7;border:2px solid #993C1D}
+.zone-tag{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:6px}
+.zone-clear .zone-tag{color:#3B6D11}
+.zone-gaps .zone-tag{color:#854F0B}
+.zone-clarify .zone-tag{color:#712B13}
+.zone-title{font-size:20px;font-weight:600;margin-bottom:10px}
+.zone-clear .zone-title{color:#27500A}
+.zone-gaps .zone-title{color:#633806}
+.zone-clarify .zone-title{color:#4A1B0C}
+.zone-body{font-size:14px;line-height:1.7}
+.zone-clear .zone-body{color:#3B6D11}
+.zone-gaps .zone-body{color:#854F0B}
+.zone-clarify .zone-body{color:#4A1B0C}
+.score-row{display:flex;align-items:center;gap:14px;margin:14px 0}
+.score-num{font-size:42px;font-weight:600;color:#1B2A4A;line-height:1}
+.score-right{flex:1}
+.score-label{font-size:12px;color:#888;margin-bottom:5px}
+.score-track{height:6px;background:#E0E0DC;border-radius:3px}
+.score-fill{height:100%;background:#007030;border-radius:3px;transition:width .8s ease}
+.profile-pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;margin-bottom:12px}
+.pill-disc{background:#E6F1FB;color:#0C447C}
+.pill-mixed{background:#EEEDFE;color:#3C3489}
+.pill-enc{background:#EAF3DE;color:#27500A}
+.section-head{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#888;margin:20px 0 8px}
+.list-items{list-style:none;padding:0}
+.list-items li{padding:7px 0 7px 22px;font-size:13px;line-height:1.5;color:#1a1a1a;position:relative;border-bottom:1px solid #F0F0EC}
+.list-items li:last-child{border-bottom:none}
+.list-items.strength li::before{content:'✓';position:absolute;left:0;color:#639922;font-weight:700}
+.list-items.gaps li::before{content:'→';position:absolute;left:0;color:#BA7517;font-weight:700}
+.share-box{background:#F5F5F0;border-radius:10px;padding:16px;margin-top:16px}
+.share-title{font-size:13px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.share-body{font-size:12px;color:#888;line-height:1.5;margin-bottom:10px}
+.btn-share{font-size:13px;font-weight:500;padding:8px 18px;background:#1B2A4A;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.btn-share:hover{background:#2a3f6a}
+.invite-box{background:#EAF3DE;border:1px solid #97C459;border-radius:10px;padding:16px;margin-bottom:16px}
+.invite-title{font-size:13px;font-weight:600;color:#27500A;margin-bottom:4px}
+.invite-body{font-size:12px;color:#3B6D11;line-height:1.5;margin-bottom:10px}
+.btn-invite{font-size:13px;font-weight:500;padding:8px 18px;background:#27500A;color:#fff;border:none;border-radius:6px;cursor:pointer}
+.resources-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.resource-card{padding:10px 12px;border:1px solid #E8E8E4;border-radius:8px;background:#fff}
+.resource-card a{font-size:13px;font-weight:500;color:#007030;text-decoration:none}
+.resource-card a:hover{text-decoration:underline}
+.resource-sub{font-size:11px;color:#888;margin-top:2px}
+.restart-btn{display:block;width:100%;margin-top:20px;padding:10px;font-size:13px;color:#888;background:none;border:1px solid #E8E8E4;border-radius:8px;cursor:pointer;text-align:center}
+.restart-btn:hover{background:#F5F5F0}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="header-logo">Teaching Engagement Program · University of Oregon</div>
+    <div class="header-title">AI Course Readiness Self-Check</div>
+    <div class="header-sub">Answer a few questions about one assignment — get personalized feedback on your approach. About 5–7 minutes.</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="step-label">Step 1 of 5</span>
+      <span id="pct-label">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const GREEN='#007030',NAVY='#1B2A4A';
+
+const PROFILES={
+  disc:{key:'disc',label:'GenAI-Discouraging',shortLabel:'Discouraging',pillClass:'pill-disc',
+    desc:'I strongly discourage or prohibit GenAI use in my courses. I emphasize original, human-generated work and aim to prevent over-reliance on AI.',
+    tradeoff:'What this requires: Clear communication about why — not just what — so students understand the reasoning. And assignment design that actually requires the thinking you value, not just rules against shortcuts.'},
+  mixed:{key:'mixed',label:'Mixed-Use',shortLabel:'Mixed-use',pillClass:'pill-mixed',
+    desc:'I take a differentiated approach based on learning objectives. I restrict or prohibit AI for certain assignments while allowing it for others where it serves as an appropriate tool.',
+    tradeoff:'What this requires: Assignment-level clarity, not just course-level permission. Students need to know the why behind each boundary, not just which assignments allow AI.'},
+  enc:{key:'enc',label:'GenAI-Encouraging',shortLabel:'Encouraging',pillClass:'pill-enc',
+    desc:'I actively encourage or integrate GenAI in my teaching. I view GenAI as a learning partner or professional tool and design assignments that require students to use AI critically, transparently, and ethically.',
+    tradeoff:'What this requires: Structure alongside permission. Without explicit guidance on how to use AI in ways that still develop thinking, "AI is welcome here" can accelerate cognitive offloading rather than learning.'}
+};
+
+const CONCERNS=[
+  'Ensuring students develop core skills themselves',
+  'Preventing academic dishonesty',
+  'Teaching responsible AI use',
+  'Supporting different student needs/contexts'
+];
+
+const CORE_QS=[
+  {id:'q4',text:'Do you have a GenAI policy stated in your syllabus or communicated clearly to students?',
+   opts:[{v:'Yes',s:2},{v:'Working on it',s:1},{v:'No',s:0}]},
+  {id:'q5',text:'Before the first major assignment, have you communicated to students how GenAI may or may not be used?',
+   opts:[{v:'Yes',s:2},{v:'Not yet — but plan to',s:1},{v:'No',s:0}]},
+  {id:'q6',text:'Have you explained why you take your stance — not just what the policy is?',
+   hint:'e.g. to develop critical thinking, to prepare for workplace tools, to ensure equity',
+   opts:[{v:'Yes',s:2},{v:'Somewhat',s:1},{v:'No',s:0}]},
+  {id:'q7',text:'Have you tested what GenAI can produce for this assignment?',
+   opts:[{v:'Yes, recently (within last 3 months)',s:2},{v:'Yes, but over 6 months ago',s:1},{v:'No',s:0}]},
+  {id:'q8',text:'Does this assignment require engagement with something that GenAI is unlikely to easily fabricate?',
+   hint:'e.g. course-specific materials, student\'s own artifacts, in-class activities, fieldwork, local observations',
+   opts:[{v:'Yes',s:2},{v:'Partially',s:1},{v:'No',s:0}]},
+  {id:'q9',text:'Have you clearly identified the specific learning objectives this assignment is designed to measure?',
+   opts:[{v:'Yes',s:2},{v:'Somewhat',s:1},{v:'No',s:0}]},
+  {id:'q10',text:'Does your assessment require students to show their thinking and process — not just a final answer?',
+   opts:[{v:'Yes',s:2},{v:'Partially',s:1},{v:'No',s:0}]}
+];
+
+const ENC_MIXED_QS=[
+  {id:'q11',text:'Have you provided students with resources or guidance on effective and ethical AI use for this assignment?',
+   opts:[{v:'Yes',s:2},{v:'Planning to',s:1},{v:'No',s:0}]},
+  {id:'q12',text:'Does this assignment require students to build on course-specific content that AI hasn\'t seen?',
+   hint:'e.g. your lectures or class discussions, student\'s own prior work or drafts, course readings not widely available online',
+   opts:[{v:'Yes',s:2},{v:'Partially',s:1},{v:'No',s:0}]}
+];
+
+const DISC_QS=[
+  {id:'q13',text:'Does the assignment require something personal to the student that AI cannot replicate?',
+   hint:'e.g. personal reflection or lived experience, observation of a specific local context, application to their own work/life situation, oral defense or in-person explanation',
+   opts:[{v:'Yes',s:2},{v:'Partially',s:1},{v:'No',s:0}]},
+  {id:'q14',text:'If you use a rubric, does it assess how students think — not just what they produce?',
+   hint:'Checking for: reasoning, reflection, justification, problem-solving process',
+   opts:[{v:'Yes, explicitly',s:2},{v:'Somewhat/partially',s:1},{v:'No',s:0},{v:'I don\'t use a rubric for this assignment',s:1}]},
+  {id:'q15',text:'Are you using any of these approaches to discourage AI-generated work?',
+   hint:'Select all that apply',
+   multi:true,
+   opts:[
+     {v:'In-class or proctored exams'},{v:'Oral presentations or defenses'},
+     {v:'Handwritten or closed-device assignments'},{v:'In-class drafting or peer-review sessions'},
+     {v:'Project-based or portfolio assessments'},{v:'None of the above'}
+   ]}
+];
+
+const RESOURCES=[
+  {id:'r1',label:'Ideas to make assignments more "process-visible"'},
+  {id:'r2',label:'Examples of assignments that work well for my profile'},
+  {id:'r3',label:'Grading criteria / rubric ideas for process evidence'},
+  {id:'r4',label:'Sample assignment language / AI use boundaries'},
+  {id:'r5',label:'Guide to testing assignments with AI'},
+  {id:'r6',label:'Sample syllabus policy language'},
+  {id:'r7',label:'A 30-minute consultation / follow-up support'}
+];
+
+const FEEDBACK={
+  disc:{
+    clear:{
+      title:'Clear & aligned',
+      body:'Your policy is clear, communicated, and your assignment design backs it up. You have done the foundational work — your students know what is expected and why. The strongest Discouraging instructors use this as a base to build assignments that actively require the thinking they value, not just prohibit AI.',
+      strengths:['Policy clearly stated and explained to students','Reasoning behind your stance communicated','Assignment design is reinforcing your approach'],
+      gaps:['Have you run your own assignment through an AI tool — even briefly — to see what a student might be able to shortcut?','Does your rubric reward the reasoning behind an answer, or only whether the answer is correct?','Is there something in this assignment that only this student, at this moment, can produce?']
+    },
+    gaps:{
+      title:'Some gaps to address',
+      body:'Your policy is in place, but there may be a gap between what you have communicated and what your assignment actually requires of students. The most common pattern: clear syllabus language, but assignments that a student could complete without doing the thinking the course is designed to build.',
+      strengths:['Policy communicated to students','Clear about what is and isn\'t allowed'],
+      gaps:['What would happen if a student ran this assignment prompt through an AI tool before starting? Would the result shortcut the learning you designed for?','Have you told students not just what the policy is, but why it matters for their learning in this course?','Is there at least one element students must produce that AI cannot — a personal reflection, in-class draft, or oral explanation?']
+    },
+    clarify:{
+      title:'Clarification needed',
+      body:'There are meaningful gaps between your intended stance and how it shows up in your assignment design or communication. Students may be getting mixed signals — or your assignment may be more AI-completable than you intend. This is the most common starting point, and it is fixable.',
+      strengths:['You care about authentic student learning — that is the right foundation'],
+      gaps:['Start by running your assignment through an AI tool to see what it produces — the result is often the most useful starting point for redesign','Have you told students not just what the policy is, but why it matters for their learning in this course?','What would it take to add one element that requires in-person, personal, or course-specific engagement?']
+    }
+  },
+  mixed:{
+    clear:{
+      title:'Clear & aligned',
+      body:'You are operating at the sophisticated end of the mixed-use approach. You have differentiated where AI fits and where it does not, communicated this to students, and tested your assignments. The key challenge for this profile is making sure students can actually navigate your differentiation — and that your guidance is as detailed as your thinking.',
+      strengths:['Assignment-by-assignment AI boundaries clearly defined','Tested what AI produces for your assignments','Strong communication with students about when and why AI is or isn\'t appropriate'],
+      gaps:['Do students have explicit guidance on how to use AI well where it is allowed — not just permission, but process?','Does your rubric distinguish AI-assisted from AI-generated work where relevant?','Is there course-specific content consistently required across all AI-allowed tasks?']
+    },
+    gaps:{
+      title:'Some gaps to address',
+      body:'You have the right instincts — differentiating by task and learning objective is the most defensible approach. The gap is usually between your thinking and what students can actually follow. If your AI boundaries vary by assignment, students need a roadmap as clear as the policy itself.',
+      strengths:['Thoughtful differentiation between AI-appropriate and AI-inappropriate tasks','Learning objectives identified for this assignment'],
+      gaps:['Have you given students explicit guidance on how to use AI well where it is allowed — not just permission?','Have you told students the why behind each boundary, not just the rule?','Could a student complete this assignment\'s AI-allowed portions in ways that shortcut the learning you intended?']
+    },
+    clarify:{
+      title:'Clarification needed',
+      body:'Mixed-use is the most demanding stance to implement well — it requires clarity at the assignment level, not just the course level. Right now there may be gaps in how your differentiation is communicated or designed. Students in mixed-use courses report the most confusion when boundaries aren\'t explained with reasons.',
+      strengths:['The intent to differentiate is pedagogically sound'],
+      gaps:['Start with one assignment: write out exactly which steps allow AI, which don\'t, and why — then give that to students','Have you told students the reasoning behind this particular task\'s AI boundaries?','Have you run this assignment through AI to see what a student might be able to shortcut?']
+    }
+  },
+  enc:{
+    clear:{
+      title:'Clear & aligned',
+      body:'You are integrating AI intentionally, with clear learning objectives and strong communication. The data from Encouraging instructors at UO shows that even the most prepared in this group have one common gap: giving students structured guidance on how to use AI in ways that still develop them. You may have already solved this — if so, you are genuinely ahead of the curve.',
+      strengths:['Clear learning objectives that AI integration is designed to serve','Policy explained with reasoning, not just permission','Tested what AI produces and designed accordingly'],
+      gaps:['Do students have explicit guidance on using AI critically and ethically — not just access?','Is there at least one process-visibility moment built in — asking students to show their thinking alongside or after AI use?','Does your rubric distinguish thoughtful AI engagement from uncritical use?']
+    },
+    gaps:{
+      title:'Some gaps to address',
+      body:'You are thinking carefully about AI in your teaching, and your learning objectives are clear. The most common gap for Encouraging instructors is the space between "AI is welcome here" and "here is how to use it in a way that still develops you." Students benefit from the same level of guidance you bring to the question.',
+      strengths:['Clear learning objectives driving AI integration','Openness to AI as a genuine learning tool'],
+      gaps:['Have you given students a structured framework for AI use — what to ask, how to evaluate the output, when to push back?','Is there a process-visibility requirement built in — a draft log, reflection prompt, or brief explanation of how they used AI and what they kept or changed?','Does your rubric reward critical engagement with AI, or only output quality?']
+    },
+    clarify:{
+      title:'Clarification needed',
+      body:'Encouraging AI use without a clear structure for how students should engage with it can accelerate cognitive offloading — students using AI to skip the struggle that builds skill. This is not about restricting AI; it is about designing the learning so AI is a tool for thinking, not a substitute for it.',
+      strengths:['Interest in AI as a learning resource is the right starting orientation'],
+      gaps:['What does "good" AI use look like for this specific assignment — and have you told students?','Have you told students not just that AI is welcome, but why and how?','Could you add one visible process requirement — asking students to submit a brief account of how they used AI and what decisions they made?']
+    }
+  }
+};
+
+let state={
+  step:0,profile:null,concern:null,
+  answers:{},resources:[],
+  score:0,maxScore:0,zone:null,pct:0
+};
+
+const STEPS=['profile','concern','core','branch','resources','result'];
+
+function progress(){
+  const p=Math.round(state.step/(STEPS.length-1)*100);
+  document.getElementById('prog-fill').style.width=p+'%';
+  document.getElementById('pct-label').textContent=p+'%';
+  const labels={profile:'Step 1 of 5',concern:'Step 2 of 5',core:'Step 3 of 5',branch:'Step 4 of 5',resources:'Step 5 of 5',result:'Your results'};
+  document.getElementById('step-label').textContent=labels[STEPS[state.step]]||'';
+}
+
+function calcScore(){
+  let s=0,m=0;
+  const qs=[...CORE_QS];
+  if(state.profile==='disc') qs.push(...DISC_QS);
+  else qs.push(...ENC_MIXED_QS);
+  qs.forEach(q=>{
+    if(q.multi){
+      const sel=state.answers[q.id]||[];
+      const pts=sel.includes('None of the above')||sel.length===0?0:Math.min(sel.length,2);
+      s+=pts;m+=2;
+    }else{
+      const a=state.answers[q.id];
+      if(a!==undefined){
+        const opt=q.opts.find(o=>o.v===a);
+        if(opt){s+=opt.s||0;m+=2;}
+      }
+    }
+  });
+  state.score=s;state.maxScore=m;
+  state.pct=m>0?Math.round(s/m*100):0;
+  if(state.pct>=75)state.zone='clear';
+  else if(state.pct>=45)state.zone='gaps';
+  else state.zone='clarify';
+}
+
+function render(){
+  progress();
+  const step=STEPS[state.step];
+  const app=document.getElementById('app');
+  if(step==='profile') app.innerHTML=renderProfile();
+  else if(step==='concern') app.innerHTML=renderConcern();
+  else if(step==='core') app.innerHTML=renderCoreQs();
+  else if(step==='branch') app.innerHTML=renderBranchQs();
+  else if(step==='resources') app.innerHTML=renderResources();
+  else if(step==='result'){calcScore();app.innerHTML=renderResult();}
+}
+
+function renderProfile(){
+  return `<div class="card">
+    <div class="q-step">Step 1 — Your teaching profile</div>
+    <div class="q-text">Please select the profile that most closely aligns with your teaching approach around GenAI:</div>
+    <div class="q-hint">Think about a specific assignment you have in mind as you answer the questions that follow.</div>
+    <div class="options">
+      ${Object.values(PROFILES).map(p=>`
+        <button class="opt${state.profile===p.key?' selected':''}" onclick="selectProfile('${p.key}')">
+          <div class="opt-radio"></div>
+          <div class="opt-body">
+            <div class="opt-title" style="font-weight:600">${p.label}</div>
+            <div class="opt-sub">${p.desc}</div>
+            <div class="opt-sub" style="margin-top:4px;font-style:italic">${p.tradeoff}</div>
+          </div>
+        </button>`).join('')}
+    </div>
+    <div class="nav"><span></span>
+      <button class="btn-next" ${!state.profile?'disabled':''} onclick="nextStep()">Continue →</button>
+    </div>
+  </div>`;
+}
+
+function renderConcern(){
+  return `<div class="card">
+    <div class="q-step">Step 2 — Your primary concern</div>
+    <div class="q-text">What's your biggest concern about GenAI and this assignment?</div>
+    <div class="options" style="margin-top:16px">
+      ${CONCERNS.map(c=>`
+        <button class="opt${state.concern===c?' selected':''}" onclick="selectConcern('${c.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">
+          <div class="opt-radio"></div>
+          <div class="opt-body"><div class="opt-title">${c}</div></div>
+        </button>`).join('')}
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevStep()">← Back</button>
+      <button class="btn-next" ${!state.concern?'disabled':''} onclick="nextStep()">Continue →</button>
+    </div>
+  </div>`;
+}
+
+function renderCoreQs(){
+  const allAnswered=CORE_QS.every(q=>state.answers[q.id]!==undefined);
+  return `<div class="card">
+    <div class="q-step">Step 3 — About this assignment</div>
+    ${CORE_QS.map((q,i)=>`
+      <div style="${i>0?'border-top:1px solid #F0F0EC;margin-top:20px;padding-top:20px':''}">
+        <div class="q-step" style="margin-bottom:4px">Question ${i+1} of ${CORE_QS.length}</div>
+        <div class="q-text">${q.text}</div>
+        ${q.hint?`<div class="q-hint">${q.hint}</div>`:'<div style="margin-bottom:12px"></div>'}
+        <div class="options">
+          ${q.opts.map(o=>`
+            <button class="opt${state.answers[q.id]===o.v?' selected':''}" onclick="selectAnswer('${q.id}','${o.v.replace(/'/g,"\\'")}')">
+              <div class="opt-radio"></div>
+              <div class="opt-body"><div class="opt-title">${o.v}</div></div>
+            </button>`).join('')}
+        </div>
+      </div>`).join('')}
+    <div class="nav">
+      <button class="btn-back" onclick="prevStep()">← Back</button>
+      <button class="btn-next" ${!allAnswered?'disabled':''} onclick="nextStep()">Continue →</button>
+    </div>
+  </div>`;
+}
+
+function renderBranchQs(){
+  const bqs=state.profile==='disc'?DISC_QS:ENC_MIXED_QS;
+  const label=state.profile==='disc'?'Discouraging-specific questions':'Encouraging / Mixed-use questions';
+  const allAnswered=bqs.every(q=>{
+    if(q.multi) return state.answers[q.id]&&state.answers[q.id].length>0;
+    return state.answers[q.id]!==undefined;
+  });
+  return `<div class="card">
+    <div class="q-step">Step 4 — ${label}</div>
+    ${bqs.map((q,i)=>`
+      <div style="${i>0?'border-top:1px solid #F0F0EC;margin-top:20px;padding-top:20px':''}">
+        <div class="q-step" style="margin-bottom:4px">Question ${i+1} of ${bqs.length}</div>
+        <div class="q-text">${q.text}</div>
+        ${q.hint?`<div class="q-hint">${q.hint}</div>`:'<div style="margin-bottom:12px"></div>'}
+        <div class="options">
+          ${q.opts.map(o=>{
+            const sel=q.multi?(state.answers[q.id]||[]).includes(o.v):state.answers[q.id]===o.v;
+            const fn=q.multi?`toggleMulti('${q.id}','${o.v.replace(/'/g,"\\'")}')` :`selectAnswer('${q.id}','${o.v.replace(/'/g,"\\'")}')`;
+            return `<button class="opt${sel?' selected':''}" onclick="${fn}">
+              <div class="${q.multi?'opt-check':'opt-radio'}"></div>
+              <div class="opt-body"><div class="opt-title">${o.v}</div></div>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>`).join('')}
+    <div class="nav">
+      <button class="btn-back" onclick="prevStep()">← Back</button>
+      <button class="btn-next" ${!allAnswered?'disabled':''} onclick="nextStep()">Continue →</button>
+    </div>
+  </div>`;
+}
+
+function renderResources(){
+  return `<div class="card">
+    <div class="q-step">Step 5 — What would help most</div>
+    <div class="q-text">What would be most helpful for you next?</div>
+    <div class="q-hint">Select all that apply — this helps TEP understand what resources to build.</div>
+    <div class="options" style="margin-top:16px">
+      ${RESOURCES.map(r=>`
+        <button class="opt${state.resources.includes(r.id)?' selected':''}" onclick="toggleResource('${r.id}')">
+          <div class="opt-check"></div>
+          <div class="opt-body"><div class="opt-title">${r.label}</div></div>
+        </button>`).join('')}
+    </div>
+    <div class="nav">
+      <button class="btn-back" onclick="prevStep()">← Back</button>
+      <button class="btn-next" onclick="nextStep()">See my results →</button>
+    </div>
+  </div>`;
+}
+
+function renderResult(){
+  const p=PROFILES[state.profile];
+  const fb=FEEDBACK[state.profile][state.zone];
+  const zClass={clear:'zone-clear',gaps:'zone-gaps',clarify:'zone-clarify'}[state.zone];
+  const zTag={clear:'Clear & aligned',gaps:'Some gaps to address',clarify:'Clarification needed'}[state.zone];
+  const isHighScorer=state.pct>=85;
+  return `
+    <div class="card">
+      <span class="profile-pill ${p.pillClass}">${p.label} instructor</span>
+      <div class="score-row">
+        <div class="score-num">${state.pct}%</div>
+        <div class="score-right">
+          <div class="score-label">Alignment score</div>
+          <div class="score-track"><div class="score-fill" style="width:${state.pct}%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:#aaa;margin-top:3px"><span>Clarification needed</span><span>Clear & aligned</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="zone-card ${zClass}">
+      <div class="zone-tag">${zTag}</div>
+      <div class="zone-title">${fb.title}</div>
+      <div class="zone-body">${fb.body}</div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">What is working</div>
+      <ul class="list-items strength">
+        ${fb.strengths.map(s=>`<li>${s}</li>`).join('')}
+      </ul>
+      <div class="section-head" style="margin-top:16px">Questions worth asking</div>
+      <ul class="list-items gaps">
+        ${fb.gaps.map(g=>`<li>${g}</li>`).join('')}
+      </ul>
+    </div>
+
+    ${isHighScorer?`
+    <div class="invite-box">
+      <div class="invite-title">An invitation from TEP</div>
+      <div class="invite-body">Your score puts you in the top tier of respondents. You have figured out something that works — and other faculty would genuinely benefit from hearing about it. Would you be willing to share an assignment example or join a short conversation with TEP?</div>
+      <button class="btn-invite" onclick="alert('This will link to a TEP scheduling or contact form — to be added before going live.')">Get in touch with TEP →</button>
+    </div>`:''}
+
+    <div class="card">
+      <div class="section-head">TEP resources</div>
+      <div class="resources-grid">
+        <div class="resource-card"><a href="https://teaching.uoregon.edu/ai" target="_blank">TEP AI Resource Guide</a><div class="resource-sub">teaching.uoregon.edu/ai</div></div>
+        <div class="resource-card"><a href="https://teaching.uoregon.edu/ai-assignmentsactivities" target="_blank">AI & Assessments</a><div class="resource-sub">Faculty examples and ideas</div></div>
+        <div class="resource-card"><a href="https://teaching.uoregon.edu/ai/policies" target="_blank">Sample Course Policies</a><div class="resource-sub">Syllabus language by stance</div></div>
+        <div class="resource-card"><a href="https://teaching.uoregon.edu/services/individual-consultation" target="_blank">Schedule a consultation</a><div class="resource-sub">One-on-one support from TEP</div></div>
+      </div>
+      ${state.resources.length>0?`
+      <div class="share-box" style="margin-top:16px">
+        <div class="share-title">Share your results with TEP (optional)</div>
+        <div class="share-body">Help us understand what faculty need and improve this tool. Completely anonymous — no name or account required. Opens a short Microsoft Form.</div>
+        <button class="btn-share" onclick="openShareForm()">Share anonymously →</button>
+      </div>`:''}
+    </div>
+
+    <button class="restart-btn" onclick="restart()">↺ Start over with a different assignment</button>`;
+}
+
+function selectProfile(k){state.profile=k;render();}
+function selectConcern(c){state.concern=c;render();}
+function selectAnswer(qid,val){state.answers[qid]=val;render();}
+function toggleMulti(qid,val){
+  if(!state.answers[qid])state.answers[qid]=[];
+  const arr=state.answers[qid];
+  const i=arr.indexOf(val);
+  if(val==='None of the above'){state.answers[qid]=['None of the above'];render();return;}
+  const ni=arr.indexOf('None of the above');
+  if(ni>-1)arr.splice(ni,1);
+  if(i>-1)arr.splice(i,1);else arr.push(val);
+  render();
+}
+function toggleResource(rid){
+  const i=state.resources.indexOf(rid);
+  if(i>-1)state.resources.splice(i,1);else state.resources.push(rid);
+  render();
+}
+function nextStep(){if(state.step<STEPS.length-1){state.step++;render();window.scrollTo(0,0);}}
+function prevStep(){if(state.step>0){state.step--;render();window.scrollTo(0,0);}}
+function restart(){
+  state={step:0,profile:null,concern:null,answers:{},resources:[],score:0,maxScore:0,zone:null,pct:0};
+  render();window.scrollTo(0,0);
+}
+function openShareForm(){
+  const p=PROFILES[state.profile].shortLabel;
+  const z={clear:'Clear and aligned',gaps:'Some gaps to address',clarify:'Clarification needed'}[state.zone];
+  const rs=state.resources.map(r=>RESOURCES.find(x=>x.id===r)?.label||r).join(', ');
+  alert('PLACEHOLDER — before going live, replace this with your MS Form URL.\n\nData that would be sent:\nProfile: '+p+'\nZone: '+z+'\nScore: '+state.pct+'%\nResources selected: '+(rs||'none'));
+}
+render();
+</script>
+</body>
+</html>
